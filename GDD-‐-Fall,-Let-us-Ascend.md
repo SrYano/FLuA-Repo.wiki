@@ -141,6 +141,7 @@ Each participant in the battle has an action bar that fills up over time, once t
 **Offensive & Defensive actions**
 
 Offensive actions require the character to select one or more different characters who will be the action target, then succeed on a to-hit test. If the test is successful the action effect is applied either inflicting damage or a debuff. Defensive actions are always successful, immediately applying its effect.
+
 -----------------------
 
 # Hit & Evasion System
@@ -162,13 +163,13 @@ Each weapon in the game has a predefined base hit chance that reflects its inher
 
 Dexterity is a key attribute influencing both the hit chance of the attacker and the evasion chance of the defender. To create a balanced progression, the system uses **square root scaling** with diminishing returns.
 
-### Attacker's Dexterity Modifier
-\[
-\text{Attacker Dexterity Modifier} = (\text{Attacker's Dexterity} - \text{Base Dexterity}) \times \text{Dexterity Increment}
-\]
+**Attacker's Dexterity Modifier:**
 
-### Defender's Dexterity Modifier
-Base Dexterity is set to **10**, and the Dexterity Increment is **0.01**, meaning each point of Dexterity above or below the base value has a marginal impact on hit and evasion chances, ensuring balance at higher attribute levels.
+Attacker Dexterity Modifier = (√(Attacker's Dexterity) - √(Base Dexterity)) × Dexterity Increment
+
+**Defender's Dexterity Modifier:**
+
+Defender Dexterity Modifier = (√(Defender's Dexterity) - √(Base Dexterity)) × Dexterity Increment
 
 ---
 
@@ -199,14 +200,42 @@ These modifiers are cumulative, and the final impact on the hit chance is calcul
 
 The final hit chance is calculated by combining the base hit chance, Dexterity modifiers, action-specific modifiers, and status/equipment effects.
 
+**Final Hit Chance Calculation**
+
+The final hit chance is calculated by combining the base hit chance, Dexterity modifiers,
+action-specific modifiers, and status/equipment effects.
+
 ### Step-by-Step Calculation:
-1. **Determine Base Hit Chance**
-2. **Calculate Dexterity Modifiers**
-3. **Apply Action-Specific Modifier**
-4. **Combine Modifiers**
-5. **Apply Status and Equipment Modifiers**
-6. **Calculate Final Hit Chance**
-7. **Clamp Final Hit Chance**
+
+1. **Determine Base Hit Chance:**
+   
+   Base Hit Chance = Weapon’s Base Hit Chance
+
+2. **Calculate Dexterity Modifiers:**
+   
+   Attacker Dexterity Modifier = (√(Attacker's Dexterity) - √10) × 0.01  
+   Defender Dexterity Modifier = (√(Defender's Dexterity) - √10) × 0.01
+
+3. **Apply Action-Specific Modifier:**
+   
+   Action Hit Modifier = Specific action’s modifier
+
+4. **Combine Modifier:**
+   
+   Combined Modifiers = Base Hit Chance + Attacker Dexterity Modifier - Defender Dexterity Modifier + Action Hit Modifier
+
+5. **Apply Status and Equipment Modifiers:**
+   
+   Attacker Status Modifiers = Σ(All attacker hit chance modifiers)  
+   Defender Status Modifiers = Σ(All defender evasion chance modifiers)
+
+6. **Calculate Final Hit Chance:**
+
+   Final Hit Chance = Combined Modifiers + Total Modifiers
+
+7. **Clamp Final Hit Chance:**
+
+   Clamped Final Hit Chance = Mathf.Clamp(Final Hit Chance, 0.05, 0.95)
 
 ---
 
