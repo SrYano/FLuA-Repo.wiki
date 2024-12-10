@@ -2,6 +2,8 @@
 Game Design Document**
 ======================
 
+$$E = mc^2$$
+
 _"Yet again war ravages the land. This era is marked by turmoil but also by opportunities for those brave enough to seize them."_
 
 _Fall, Let Us Ascend Again_ is a turn-based RPG with rich visual novel elements, set in a war-torn country. As a young man living in a border village, you're thrust into the chaos when the conflict reaches your doorstep, forcing you to join the city's militia. Navigate through gripping battles, strategic decisions, and profound narrative moments that will shape your military career and relationships.
