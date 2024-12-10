@@ -1,3 +1,6 @@
+## Home
+- [Home]()
+
 ## Design Documents
 - [GDD](GDD-‐-Fall,-Let-us-Ascend)
 
