@@ -2,8 +2,6 @@
 Game Design Document**
 ======================
 
-$$E = mc^2$$
-
 _"Yet again war ravages the land. This era is marked by turmoil but also by opportunities for those brave enough to seize them."_
 
 _Fall, Let Us Ascend Again_ is a turn-based RPG with rich visual novel elements, set in a war-torn country. As a young man living in a border village, you're thrust into the chaos when the conflict reaches your doorstep, forcing you to join the city's militia. Navigate through gripping battles, strategic decisions, and profound narrative moments that will shape your military career and relationships.
@@ -144,107 +142,23 @@ Each participant in the battle has an action bar that fills up over time, once t
 
 Offensive actions require the character to select one or more different characters who will be the action target, then succeed on a to-hit test. If the test is successful the action effect is applied either inflicting damage or a debuff. Defensive actions are always successful, immediately applying its effect.
 
+# Hit & Evasion System
 
-#### **Hit & Evasion System**
+The **Hit & Evasion System** in _"Fall, Let Us Ascend Again"_ calculates the likelihood of an attack successfully hitting its target. It is influenced by several factors, including base weapon accuracy, Dexterity attributes, action-specific modifiers, and status or equipment effects.
 
-The Hit & Evasion system in "Fall, Let Us Ascend Again" is designed to provide a dynamic and strategic layer to combat, ensuring balanced progression and meaningful decision-making. This system calculates the likelihood of an attack successfully hitting its target based on a combination of factors including base weapon accuracy, Dexterity attributes, action-specific modifiers, and various status and equipment effects.
+## Base Weapon Accuracy
+Each weapon has a predefined **Base Hit Chance**, which represents its inherent accuracy:
+- **Dagger:** 0.8 (80%)
+- **Heavy Axe:** 0.6 (60%)
 
-**Base Hit Chance**Each weapon in the game has a predefined base hit chance that reflects its inherent accuracy. This value ranges between 0 and 1, representing a percentage from 0% to 100%. For example, a dagger might have a base hit chance of 0.8 (80%), while a heavy axe might have a base hit chance of 0.6 (60%).
+## Dexterity Modifiers
+Dexterity influences both the attacker's hit chance and the defender's evasion chance. This is scaled using **square root scaling with diminishing returns**.
 
-**Dexterity Modifiers**Dexterity is a key attribute influencing both the hit chance of the attacker and the evasion chance of the defender. To create a balanced progression, the system uses square root scaling with diminishing returns.
+### Formulas
+#### Attacker's Dexterity Modifier
+```math
+\text{Attacker Dexterity Modifier} = (\sqrt{\text{Attacker's Dexterity}} - \sqrt{\text{Base Dexterity}}) \times \text{Dexterity Increment}
 
-**Attacker's Dexterity Modifier**Attacker Dexterity Modifier = (Attacker's Dexterity - Base Dexterity ) X Dexterity Increment\
-**Defender's Dexterity Modifier**:\
-![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfp-QH3ni86qesZKZ8hucRBRDAeIv9QJRkgshhq7MGJwFW8Z2eZrRyZBnxRxqvKgDBlGrHKKWM8DNYuDtBQ5PwmHrL36YwX0nb_xcdAYjXNouBY2bzXuJhpnLQsKcaJez0mMKDeRe6_NONCljs-QOl0Ktzf?key=P2yKwLa3b_wstdM-M00a9A)
-
-Base Dexterity is set to 10, and the Dexterity Increment is 0.01, meaning each point of Dexterity above or below the base value has a marginal impact on hit and evasion chances, ensuring balance at higher attribute levels.
-
-**Action-Specific Modifiers**
-
-Each combat action has an inherent difficulty that affects the hit chance. Simple actions are easier to land, while complex actions are more challenging. These modifiers are expressed as flat percentages added to or subtracted from the hit chance.
-
-**_For example:_**
-
-- **Simple Slash**: +10% hit chance
-
-- **Overhead Slash**: -10% hit chance
-
-**Status and Equipment Effects**
-
-Characters can be affected by various statuses and equipment that modify their hit and evasion chances. These effects are applied as flat percentage modifiers at the end of the hit chance calculation.
-
-\
-
-
-**_Examples include:_**
-
-- **Focused (attacker)**: +10% hit chance
-
-- **Blinded (attacker)**: -40% hit chance
-
-- **Nimbly (defender)**: +10% evasion
-
-These modifiers are cumulative, and the final impact on the hit chance is calculated by summing the individual effects for the attacker and defender.
-
-**Final Hit Chance Calculation**The final hit chance is calculated by combining the base hit chance, Dexterity modifiers, action-specific modifiers, and status/equipment effects.
-
-**Step-by-Step Calculation:**
-
-1. **Determine Base Hit Chance**:\
-   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXeIa5suHC3B3Qm0mI4kTxfL9kn8BqLwD9yZexHEp7vso9OigrZknX7NoJj85IwJKxOrn7vH5TVCqlPnNS0jhp8L0WUcIn2ztGBkvkjw0dXX4mtHLaVNkIzkiBqV_63fpcYUcPsCzDnu10e7niVA5yUX7cUh?key=P2yKwLa3b_wstdM-M00a9A)
-
-2. **Calculate Dexterity Modifiers:**\
-   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfFhNbVh-WKuitAQ-pbDhV43rwEYKS0l4vYc5A2Ig8esapaliSzej87yxns5pg9_L8_yv_8WC_3X7gjIamrLyHSwf1na9R9ZVnkonvxlBEK8IVPQl4bOkb3lVp-AEHsDq5KhoVS4DQq6xi8EFkJJZd4JjqI?key=P2yKwLa3b_wstdM-M00a9A)\
-   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXdDay5Lx3vjRxsTVk-SaxGAjmaKDzJ59Dw2ljXDYiL_mXopdTwpQ_B5EDl99J4MM7f_oTdFLaT-34z-HRSxihdx-HfQWP_NAP5kDV4avj3p5pizKBFHmOEpm2eyTNmkVUdrE207gloyZixisgZWLt2m4MFr?key=P2yKwLa3b_wstdM-M00a9A)
-
-3. **Apply Action-Specific Modifier:\
-   **![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXea6sD39zA-Cr4wgRIXMh6lICHsxrzyY6VybpsIs9O4tOOg-fVk-WjzRGk56oa3NFolQ533euH5DtmZ_StkRkSRRVRjxBlcI8F0TdHgGkBloYbhwx3TKrP7gywQ8kNa6vFgcng0jmn1HjMfGC0a4JWw1uU?key=P2yKwLa3b_wstdM-M00a9A)****
-
-4. **Combine Modifier:\
-   **![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXcFWiQ73x--1whoxwW-httHX4gS3INmuB8x7Ngie7Al0LyT-PTOTJcuiNE6WoTEdOpg1frExNCHIZW9PrNa0kYyKvPJuq5VKxvTr-Lb68UyDY42GOtKjgpdrZRa6TlUfE5cEgqYtgMJIBHewZIgFbwpa4ne?key=P2yKwLa3b_wstdM-M00a9A)****
-
-5. **Apply Status and Equipment Modifiers:\
-   **![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXcHZysg4K_2N9I1WDgTww-PxCkXtNvTGn1DxxG-et2UTZCr6W2wKnXTCfzofT92MrKMXBv-NI0sU2ol3HNJQxPwvV0uOptMs-LGGmzQKC2W7_mR6yW3OK6B4sTLRvExHxOZ2tVgaIMPwmKcSiv1CwICXHgZ?key=P2yKwLa3b_wstdM-M00a9A)****![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXc7qGQpq7b1pg0iM0DnaTlNIt4JtkTiMOWthU-bxUyR2M1_4rufJ1qa5M_tdPNi8z38R7OxE_aoau-vzyJIHL2BZ07VaSEOd-ewIdtmO1o8ha1yFu0mbsDSmjtn9ENVpDq9g44Hem3IVCKRMPoz7kQOqVhx?key=P2yKwLa3b_wstdM-M00a9A)
-
-6. **Calculate Final Hit Chance:**\
-   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXch4W021rQjLNDLu6cNKw-iK_nsMEfmP4ZjVa5h9baJR93uQot-l92MlOr4z1nq8RSV-LQfJRUTP_4-gyixQJRRDua9ja3Q-d2od9M8fCZCh47JLT1nqHS0B6q8QPFII0zCC-TtOUcXzyoMpoaI73TmXO0?key=P2yKwLa3b_wstdM-M00a9A)
-
-7. **Clamp Final Hit Chance:**\
-   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfRfU5hCswxsegtgKIr_FAk1byCr2hBOlji6SXs6OPyFCl1XEsbM--fyY3EpNpsQ71vmjuw7PVzvh3v0WcCLqqPq-Kccj6o3egu7buC7dQXbHRDEYTTbJL9uTS0AFdIGVJ4oLJOWL0c3MYr5RiEoEQpHok?key=P2yKwLa3b_wstdM-M00a9A)
-
-**Example:**\
-Attacker Dexterity: 15\
-Defender Dexterity: 8\
-Weapon Base Hit Chance: 0.8 (Dagger)\
-Action Hit Modifier: +0.1 (Simple Slash)\
-\
-Statuses:
-
-- Attacker: Focused (+10% hit chance)
-
-- Defender: Heavy (-20% evasion), Nimbly (+10% evasion)
-
-**Calculation:**
-
-1. _Dexterity Modifiers:\
-   _![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfj-z8eFL6qN7JFGhH3hCophy05vIVQL18eomcRmfvJK_VCK5sbYvlBCwjgj0sKZtvjTZyFuEMPcQPvwAEndLw7ZQLrKlOM6MO5_8c1kw1JF08TXQFPe63ZvvbQOXUs3BjswLdbgrbV3y7Qw8QfF7zdhAvY?key=P2yKwLa3b_wstdM-M00a9A)_\
-   _![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXdxR1lBWJjUWPWJvnZZFk_qiJUg4Ycl5M5sRqguI7BGDo5C4E-l5Chw5DeB10q2y786mtqW8FoB7CVUJ7FkNsN5_H2aeiB_Js9rHoTmJ_o8lhJOuFuDKuIP8BdInnU5nfu4mXLLR2TiEQfgNGzwkM89YpnO?key=P2yKwLa3b_wstdM-M00a9A)__
-
-2. _Combined Modifiers:\
-   _![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXd_6OtSs0X7wIYBhpfiXZDXtcxNnE9d-JDT4VcqKLBqgE0D4pylHu3tH77Y_1nGVdFTMrgAU-AyFsN89069LDHtJcpKGsraJDpSz9TFEf8TKZg3X5g5W92Ckcp3yG6BO6D9YY1S1210eNEpgN1G85lt8Tv4?key=P2yKwLa3b_wstdM-M00a9A)__
-
-3. _Status Modifiers:\
-   _![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXdjJJFC02xHImbFg8ji3jWTqXgUx3_NDcEQePGyGRJWw-znmhM5lsxJW-NJK5ZwowHXDuEpyEEh0iyYNXNa39DfVRIA-voKbPZ8e1p_Uu1jsO6UAsub4nB4RESge2fyfe97rhJmipQDbeuxcDdHha0Qvgg?key=P2yKwLa3b_wstdM-M00a9A)_\
-   _![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfd-E3MZPi_eztTF6tZoAZtWPjdKBj2bbQE9rqy6v5aLZEaKiOdYhg9sEEjpOYut6HO46hkYQVN0OYNUHWO-u9EHyui9qX2ibskCgwuhD-YeBMd8hlKfOz6z4DukZjjYtLpQZhr_prG6UrB7f9T-rfqjwuM?key=P2yKwLa3b_wstdM-M00a9A)_\
-   _![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfWhgJuPM9v2qXSwkjC1hQkN7LZHuKKAJBGqKCG0O3a5hRSUI81EmyQjjhTpmrmZR-NjB7LhCy64vA9c3Yru9wKQUqZWn1I8JUBk5tfZPUFxi-Ja0A8fUFDddDomBIR-DyDQTUm6axpa3tSXetWzfyJHemN?key=P2yKwLa3b_wstdM-M00a9A)__
-
-4. _Final Hit Chance:\
-   _![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXcYz_iRttA0sbvWqoqyqw2IC9wTVp2vCAzUIPBXZOzPxWEJkZeQzeQmNpPTsbkJSzOlvHUMUtD9tVo6H1qG8HmlU7RyIFX5EPFF1ATRqGWk0Offv07QP-X8Pa0Ll5UcN-RU-u2IrT8Sfk3m5MEGExh3a-M?key=P2yKwLa3b_wstdM-M00a9A)__
-
-5. _Clamp Final Hit Chance:\
-   _![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfQE1YwcOtQjj-V8480dTkuP8Cr8Jxl2yQ2XvIGy7qsf8QxlfZpgE1kjGQHWDZCMJeNdESFu4GX9bMdtru6XxQBHg-LL3XZQm1Rx39xD24lh1NZKcmIc8GHykG81V87MbuP5ZaKQT0v1bMIhZNAQa1ti1s?key=P2yKwLa3b_wstdM-M00a9A)__
-
- _- Final Hit Chance: 95%_![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXeqfrwUD4lBeCLJ8mXxH1XDdq9zx2hX0_a9CkPBj0j0ScP3XoT-bVPSZ89gIh6Kx6b3H543ZutXj8whcY5xJjeyVCNCVFMMKWpjrGfoP82Uc-SimnH47QJsBfQEhJ7GD698IhLiAu7VWGfC-UizEDO2hraw?key=P2yKwLa3b_wstdM-M00a9A)__
 
 **Stamina & Fatigue**\
 Each character has two stats that reflect their physical state during combat, Stamina and Fatigue.These stats play a role in determining a character's effectiveness in battle and their ability to perform actions.
