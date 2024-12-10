@@ -141,25 +141,96 @@ Each participant in the battle has an action bar that fills up over time, once t
 **Offensive & Defensive actions**
 
 Offensive actions require the character to select one or more different characters who will be the action target, then succeed on a to-hit test. If the test is successful the action effect is applied either inflicting damage or a debuff. Defensive actions are always successful, immediately applying its effect.
+-----------------------
 
 # Hit & Evasion System
 
-The **Hit & Evasion System** in _"Fall, Let Us Ascend Again"_ calculates the likelihood of an attack successfully hitting its target. It is influenced by several factors, including base weapon accuracy, Dexterity attributes, action-specific modifiers, and status or equipment effects.
+The **Hit & Evasion** system in _"Fall, Let Us Ascend Again"_ is designed to provide a dynamic and strategic layer to combat, ensuring balanced progression and meaningful decision-making. This system calculates the likelihood of an attack successfully hitting its target based on a combination of factors, including base weapon accuracy, Dexterity attributes, action-specific modifiers, and various status and equipment effects.
 
-## Base Weapon Accuracy
-Each weapon has a predefined **Base Hit Chance**, which represents its inherent accuracy:
-- **Dagger:** 0.8 (80%)
-- **Heavy Axe:** 0.6 (60%)
+---
+
+## Base Hit Chance
+
+Each weapon in the game has a predefined base hit chance that reflects its inherent accuracy. This value ranges between 0 and 1, representing a percentage from 0% to 100%. For example:
+
+- A dagger might have a base hit chance of **0.8 (80%)**.
+- A heavy axe might have a base hit chance of **0.6 (60%)**.
+
+---
 
 ## Dexterity Modifiers
-Dexterity influences both the attacker's hit chance and the defender's evasion chance. This is scaled using **square root scaling with diminishing returns**.
 
-### Formulas
-#### Attacker's Dexterity Modifier
-```math
-\text{Attacker Dexterity Modifier} = (\sqrt{\text{Attacker's Dexterity}} - \sqrt{\text{Base Dexterity}}) \times \text{Dexterity Increment}
+Dexterity is a key attribute influencing both the hit chance of the attacker and the evasion chance of the defender. To create a balanced progression, the system uses **square root scaling** with diminishing returns.
+
+### Attacker's Dexterity Modifier
+\[
+\text{Attacker Dexterity Modifier} = (\text{Attacker's Dexterity} - \text{Base Dexterity}) \times \text{Dexterity Increment}
+\]
+
+### Defender's Dexterity Modifier
+Base Dexterity is set to **10**, and the Dexterity Increment is **0.01**, meaning each point of Dexterity above or below the base value has a marginal impact on hit and evasion chances, ensuring balance at higher attribute levels.
+
+---
+
+## Action-Specific Modifiers
+
+Each combat action has an inherent difficulty that affects the hit chance. Simple actions are easier to land, while complex actions are more challenging. These modifiers are expressed as flat percentages added to or subtracted from the hit chance.
+
+**Examples:**
+- **Simple Slash**: +10% hit chance
+- **Overhead Slash**: -10% hit chance
+
+---
+
+## Status and Equipment Effects
+
+Characters can be affected by various statuses and equipment that modify their hit and evasion chances. These effects are applied as flat percentage modifiers at the end of the hit chance calculation.
+
+**Examples:**
+- **Focused (attacker)**: +10% hit chance
+- **Blinded (attacker)**: -40% hit chance
+- **Nimbly (defender)**: +10% evasion
+
+These modifiers are cumulative, and the final impact on the hit chance is calculated by summing the individual effects for the attacker and defender.
+
+---
+
+## Final Hit Chance Calculation
+
+The final hit chance is calculated by combining the base hit chance, Dexterity modifiers, action-specific modifiers, and status/equipment effects.
+
+### Step-by-Step Calculation:
+1. **Determine Base Hit Chance**
+2. **Calculate Dexterity Modifiers**
+3. **Apply Action-Specific Modifier**
+4. **Combine Modifiers**
+5. **Apply Status and Equipment Modifiers**
+6. **Calculate Final Hit Chance**
+7. **Clamp Final Hit Chance**
+
+---
+
+### Example
+
+**Attacker Dexterity**: 15  
+**Defender Dexterity**: 8  
+**Weapon Base Hit Chance**: 0.8 (Dagger)  
+**Action Hit Modifier**: +0.1 (Simple Slash)
+
+**Statuses:**
+- **Attacker**: Focused (+10% hit chance)
+- **Defender**: Heavy (-20% evasion), Nimbly (+10% evasion)
+
+**Calculation Steps:**
+1. **Dexterity Modifiers**
+2. **Combined Modifiers**
+3. **Status Modifiers**
+4. **Final Hit Chance**
+5. **Clamp Final Hit Chance**
 
 
+
+------------------------
 **Stamina & Fatigue**\
 Each character has two stats that reflect their physical state during combat, Stamina and Fatigue.These stats play a role in determining a character's effectiveness in battle and their ability to perform actions.
 
